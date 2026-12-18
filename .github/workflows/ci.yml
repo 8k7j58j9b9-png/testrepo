@@ -1,22 +1,23 @@
-name: JavaScript CI
+name: CI workflow
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ main ]
+    branches: [ "main" ]
 
 jobs:
-  build-and-test:
+  build:
     runs-on: ubuntu-latest
-
-    container:
-      image: node:24
-
+    container: node:20-alpine
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+	  - name: Checkout
+        uses: actions/checkout@v3
 
-      - name: Run JavaScript file
-        run: node index.js
+	  - name: Install dependencies
+        run: |
+          npm ci
 
+	  - name: Lint with ESLint
+        run: |
+          npm run lint
